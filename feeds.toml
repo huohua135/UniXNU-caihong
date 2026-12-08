@@ -1,0 +1,12 @@
+# caihong source feeds.
+#
+# TODO: there is no UniXNU-sm8650-common repository yet. Until one exists this
+# board builds against the SM8550 common sources purely to prove the kernel
+# toolchain accepts the board file; the result is NOT a caihong kernel.
+# Replace the entry below with the sm8650 source once it is created.
+
+[[source]]
+kind = "soc"
+name = "sm8550"
+git = "https://github.com/UniXNU/UniXNU-sm8550-common.git"
+commit = "2dc650ca76ae38715cd0712e60a44b14fe251745"
