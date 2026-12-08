@@ -16,7 +16,7 @@
 "soc" = "SM8650"
 "description" = "OnePlus Pad Pro (OPD2404)"
 "kit" = "caihong"
-"soc_source" = "sm8650"   # TODO: caihong DTS source
+"soc_source" = "sm8550"   # TODO: replace with an sm8650 soc source once one exists
 "os_profile" = "ipados-27.0.1-24A446"
 
 
@@ -28,9 +28,9 @@
 
 ["kernel"]
 "defconfig" = "caihong_defconfig"
-"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "component:CaihongUfs          # TODO: SM8650 UFS driver", "build-sheng-source-storage.py --policy-dir scripts/policies/ipados-27.0.1-24A446", "component:RamBlock", "component:Adreno750          # TODO: A750 kits/firmware", "fetch-caihong-dts.py         # TODO", "fetch-adreno-inputs.py", "prepare-caihong-gmu.py       # TODO", "prepare-caihong-gpu-smmu.py  # TODO", "prepare-caihong-gmu-votes.py # TODO", "build-adreno750-kits.py      # TODO", "build-adreno750-accelerator.py  # TODO", "component:AppleKeyStoreState", "build-gop-legacy-display-27.py", "build-fileset-release-reference.py --tree . --lto"]
+"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "component:RamBlock"]
 "config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
-"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu-12377/series"]
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series"]
 
 
 ["firmware"]
