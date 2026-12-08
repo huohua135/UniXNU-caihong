@@ -1,0 +1,79 @@
+name: kernel
+
+# Stage 0: prove that `unixnu build kernel` accepts the caihong board file and
+# produces a Mach-O kernel. No device tree, no firmware, no payload yet.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kernel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 180
+    steps:
+      - name: Checkout board package
+        uses: actions/checkout@v4
+        with:
+          path: UniXNU-caihong
+
+      - name: Checkout UniXNU
+        uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU
+          path: UniXNU
+          submodules: recursive
+
+      - name: Tools
+        run: |
+          brew install dtc cmake ninja llvm lld bison pkgconf || true
+          {
+            echo "/opt/homebrew/opt/llvm/bin"
+            echo "/opt/homebrew/opt/lld/bin"
+            echo "/opt/homebrew/opt/bison/bin"
+          } >> "$GITHUB_PATH"
+          for t in clang xcodebuild make git ninja cmake dtc bison; do
+            command -v "$t" >/dev/null || { echo "missing tool: $t"; exit 1; }
+          done
+          xcodebuild -version
+
+      - name: defconfig
+        working-directory: UniXNU
+        run: ./unixnu defconfig caihong_defconfig -D ../UniXNU-caihong
+
+      - name: fetch modules and sources
+        working-directory: UniXNU
+        run: ./unixnu fetch
+
+      - name: assemble tree
+        working-directory: UniXNU
+        run: ./unixnu tree
+
+      - name: build kernel
+        working-directory: UniXNU
+        run: ./unixnu build kernel
+
+      - name: show result
+        if: always()
+        working-directory: UniXNU
+        run: |
+          find out/caihong -maxdepth 3 -type f \( -name '*.macho' -o -name 'kernel*' -o -name 'mach.*' \) -exec ls -l {} \; || true
+          find out/caihong -maxdepth 3 -type f | head -50 || true
+
+      - name: upload kernel
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-caihong
+          path: |
+            UniXNU/out/caihong/**
+            UniXNU/Build/**
+          if-no-files-found: warn
