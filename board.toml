@@ -307,5 +307,5 @@ ramdisk_max_bytes = 199229440
 "tool" = "kits/XnuPrelink/emit_prelink.py"
 "kernel" = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
 "slide" = "-0x1000000"
-"roots" = []
+"roots" = ["com.apple.filesystems.apfs", "com.apple.driver.AppleMobileFileIntegrity", "com.apple.security.sandbox"]
 "extra_args" = ["--allow-missing"]
