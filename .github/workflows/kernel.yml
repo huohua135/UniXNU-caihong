@@ -5,6 +5,8 @@ name: kernel
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -15,7 +17,7 @@ concurrency:
 
 jobs:
   kernel:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 180
     steps:
       - name: Checkout board package
