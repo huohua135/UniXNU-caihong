@@ -16,7 +16,7 @@
 "soc" = "SM8650"
 "description" = "OnePlus Pad Pro (OPD2404)"
 "kit" = "caihong"
-"soc_source" = "sm8550"   # TODO: replace with an sm8650 soc source once one exists
+"soc_source" = "sm8650"
 "os_profile" = "ipados-27.0.1-24A446"
 
 
