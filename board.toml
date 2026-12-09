@@ -28,7 +28,7 @@
 
 ["kernel"]
 "defconfig" = "caihong_defconfig"
-"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "build-caihong-platform-power.py", "build-fileset-release-reference.py --tree . --lto"]
+"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "build-caihong-platform-power.py"]
 "config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config", "device:configs/caihong_stage0.config"]
 "patch_series" = ["arch:patches/xnu/series"]
 
