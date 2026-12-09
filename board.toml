@@ -301,7 +301,7 @@ ramdisk_max_bytes = 199229440
 "template" = false
 "max_image_bytes" = 202375168
 
-["os_overrides"."ipados-27.0.1-24A446"."kernel"]
-# Stage 0 has no prelinked kernelcache baseline: the prelink step (and its
-# fileset-reference build) comes from the os profile defaults, so drop it here.
-"remove" = ["prelink"]
+["os_overrides"."ipados-27.0.1-24A446"]
+# Stage 0: no prelinked kernelcache baseline, so the os profile's prelink step
+# (and its fileset-reference build) is removed for this board.
+"remove" = ["kernel.prelink"]
