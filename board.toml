@@ -113,7 +113,7 @@ ramdisk_max_bytes = 199229440
 
 
 ["components"]
-"include" = ["ArmCpu", "ArmDTPlatform"]
+"include" = ["ArmCpu", "ArmDTPlatform", "XnuPrelink"]
 
 
 ["adt"]
@@ -175,7 +175,7 @@ ramdisk_max_bytes = 199229440
 "ipados-17.7.11-21H461" = "sheng_defconfig"
 
 ["os_overrides"."ipados-17.7.11-21H461"."components"]
-"include" = ["ArmCpu", "ArmDTPlatform"]
+"include" = ["ArmCpu", "ArmDTPlatform", "XnuPrelink"]
 
 ["os_overrides"."ipados-17.7.11-21H461"."kernel"]
 "archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "component:SoftwareAES", "build-software-aes-bindings.py", "component:CaihongUfs          # TODO: SM8650 UFS driver", "component:RamBlock", "build-virtio-mmio-bindings.py --component RamBlock --directory build/ram-block", "build-virtio-mmio-bindings.py --component VirtioMmioBlock", "build-mockfs-fixture.py", "build-caihong-platform-power.py", "build-boot-progress.py", "build-libpthread-kernel.py", "component:Adreno750          # TODO: A750 kits/firmware", "build-adreno750-kits.py      # TODO", "build-adreno750-accelerator.py  # TODO", "component:ShengHidInput", "component:AppleKeyStoreState", "build-gop-legacy-display.py"]
@@ -195,7 +195,7 @@ ramdisk_max_bytes = 199229440
 "remove" = ["payload.root_policies", "payload.runtime", "kernel.prelink.roots"]
 
 ["os_overrides"."ipados-26.5.2-23F84"."components"]
-"include" = ["ArmCpu", "ArmDTPlatform"]
+"include" = ["ArmCpu", "ArmDTPlatform", "XnuPrelink"]
 
 ["os_overrides"."ipados-26.5.2-23F84"."kernel"]
 "archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "component:SoftwareAES", "build-software-aes-bindings.py", "component:CaihongUfs          # TODO: SM8650 UFS driver", "build-sheng-source-storage.py --policy-dir scripts/policies/ipados-26.5.2-23F84", "component:RamBlock", "build-virtio-mmio-bindings.py --component RamBlock --directory build/ram-block", "build-virtio-mmio-bindings.py --component VirtioMmioBlock", "build-mockfs-fixture.py", "build-caihong-platform-power.py", "build-boot-progress.py", "build-libpthread-kernel.py", "component:Adreno750          # TODO: A750 kits/firmware", "build-adreno750-kits.py      # TODO", "build-adreno750-accelerator.py  # TODO", "component:ShengHidInput", "component:AppleKeyStoreState", "build-gop-legacy-display.py"]
@@ -295,13 +295,17 @@ ramdisk_max_bytes = 199229440
 ["os_overrides"."macos-27.3-26C5035r"."components"]
 # SoftwareAES: NativeAES.cpp is compiled against the 26C5035r IOAESAccelerator fixture (build-gop-legacy-display-27.py), not with
 # its component build; AppleImage4 waits for an IOAESAccelerator service.
-"include" = ["ArmCpu", "ArmDTPlatform"]
+"include" = ["ArmCpu", "ArmDTPlatform", "XnuPrelink"]
 
 ["os_overrides"."macos-27.3-26C5035r"."bootimg"]
 "template" = false
 "max_image_bytes" = 202375168
 
-["os_overrides"."ipados-27.0.1-24A446"]
-# Stage 0: no prelinked kernelcache baseline, so the os profile's prelink step
-# (and its fileset-reference build) is removed for this board.
-"remove" = ["kernel.prelink"]
+["os_overrides"."ipados-27.0.1-24A446"."kernel"."prelink"]
+# Stage 0 has no prelinked kernelcache baseline and no release fileset reference,
+# so prelink only reuses the IPSW kernelcache symbols with everything optional.
+"tool" = "kits/XnuPrelink/emit_prelink.py"
+"kernel" = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+"slide" = "-0x1000000"
+"roots" = []
+"extra_args" = ["--allow-missing"]
