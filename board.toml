@@ -113,7 +113,7 @@ ramdisk_max_bytes = 199229440
 
 
 ["components"]
-"include" = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "ShengPreflight", "ShengUfs", "RamBlock", "GopFramebuffer", "AppleKeyStoreState", "Adreno740", "AdrenoMetal"]
+"include" = ["ArmCpu", "ArmDTPlatform"]
 
 
 ["adt"]
@@ -175,7 +175,7 @@ ramdisk_max_bytes = 199229440
 "ipados-17.7.11-21H461" = "sheng_defconfig"
 
 ["os_overrides"."ipados-17.7.11-21H461"."components"]
-"include" = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "ShengUfs", "VirtioMmioBlock", "RamBlock", "Adreno740", "AdrenoMetal", "GopFramebuffer", "ShengHidInput", "ShengNovatekTouch", "QcomGeniSpi", "AppleKeyStoreState", "XnuPrelink", "DarwinBoot", "VerifiedRoot", "ShengPreflight", "AirNir", "Ath12kWifi"]
+"include" = ["ArmCpu", "ArmDTPlatform"]
 
 ["os_overrides"."ipados-17.7.11-21H461"."kernel"]
 "archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "component:SoftwareAES", "build-software-aes-bindings.py", "component:CaihongUfs          # TODO: SM8650 UFS driver", "component:RamBlock", "build-virtio-mmio-bindings.py --component RamBlock --directory build/ram-block", "build-virtio-mmio-bindings.py --component VirtioMmioBlock", "build-mockfs-fixture.py", "build-sheng-platform-power.py", "build-boot-progress.py", "build-libpthread-kernel.py", "component:Adreno750          # TODO: A750 kits/firmware", "build-adreno750-kits.py      # TODO", "build-adreno750-accelerator.py  # TODO", "component:ShengHidInput", "component:AppleKeyStoreState", "build-gop-legacy-display.py"]
@@ -195,7 +195,7 @@ ramdisk_max_bytes = 199229440
 "remove" = ["payload.root_policies", "payload.runtime", "kernel.prelink.roots"]
 
 ["os_overrides"."ipados-26.5.2-23F84"."components"]
-"include" = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "ShengUfs", "VirtioMmioBlock", "RamBlock", "Adreno740", "AdrenoMetal", "GopFramebuffer", "ShengHidInput", "ShengNovatekTouch", "QcomGeniSpi", "AppleKeyStoreState", "XnuPrelink", "DarwinBoot", "VerifiedRoot", "ShengPreflight", "AirNir", "Ath12kWifi"]
+"include" = ["ArmCpu", "ArmDTPlatform"]
 
 ["os_overrides"."ipados-26.5.2-23F84"."kernel"]
 "archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "component:SoftwareAES", "build-software-aes-bindings.py", "component:CaihongUfs          # TODO: SM8650 UFS driver", "build-sheng-source-storage.py --policy-dir scripts/policies/ipados-26.5.2-23F84", "component:RamBlock", "build-virtio-mmio-bindings.py --component RamBlock --directory build/ram-block", "build-virtio-mmio-bindings.py --component VirtioMmioBlock", "build-mockfs-fixture.py", "build-sheng-platform-power.py", "build-boot-progress.py", "build-libpthread-kernel.py", "component:Adreno750          # TODO: A750 kits/firmware", "build-adreno750-kits.py      # TODO", "build-adreno750-accelerator.py  # TODO", "component:ShengHidInput", "component:AppleKeyStoreState", "build-gop-legacy-display.py"]
@@ -300,7 +300,7 @@ ramdisk_max_bytes = 199229440
 ["os_overrides"."macos-27.3-26C5035r"."components"]
 # SoftwareAES: NativeAES.cpp is compiled against the 26C5035r IOAESAccelerator fixture (build-gop-legacy-display-27.py), not with
 # its component build; AppleImage4 waits for an IOAESAccelerator service.
-"include" = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "ShengPreflight", "ShengUfs", "QcomGeniSpi", "QcaBluetooth", "RamBlock", "GopFramebuffer", "AppleKeyStoreState", "Adreno740", "AdrenoMetal", "SoftwareAES"]
+"include" = ["ArmCpu", "ArmDTPlatform"]
 
 ["os_overrides"."macos-27.3-26C5035r"."bootimg"]
 "template" = false
