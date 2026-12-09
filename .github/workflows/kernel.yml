@@ -50,7 +50,7 @@ jobs:
         working-directory: UniXNU-caihong
         run: |
           mkdir -p ../UniXNU/out
-          ../UniXNU/unixnu defconfig caihong_defconfig
+          ../UniXNU/unixnu defconfig caihong_defconfig -D .
 
       - name: fetch modules and sources
         working-directory: UniXNU-caihong
