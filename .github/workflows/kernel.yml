@@ -47,20 +47,22 @@ jobs:
           xcodebuild -version
 
       - name: defconfig
-        working-directory: UniXNU
-        run: ./unixnu defconfig caihong_defconfig -D ../UniXNU-caihong
+        working-directory: UniXNU-caihong
+        run: |
+          mkdir -p ../UniXNU/out
+          ../UniXNU/unixnu defconfig caihong_defconfig
 
       - name: fetch modules and sources
-        working-directory: UniXNU
-        run: ./unixnu fetch
+        working-directory: UniXNU-caihong
+        run: ../UniXNU/unixnu fetch
 
       - name: assemble tree
-        working-directory: UniXNU
-        run: ./unixnu tree
+        working-directory: UniXNU-caihong
+        run: ../UniXNU/unixnu tree
 
       - name: build kernel
-        working-directory: UniXNU
-        run: ./unixnu build kernel
+        working-directory: UniXNU-caihong
+        run: ../UniXNU/unixnu build kernel
 
       - name: show result
         if: always()
