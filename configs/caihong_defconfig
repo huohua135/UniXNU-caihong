@@ -1,5 +1,5 @@
 CONFIG_XNU_BUILD_ARCHIVES=y
-CONFIG_XNU_NATIVE_UFS=y
+# CONFIG_XNU_NATIVE_UFS=y   # stage 0: no caihong UFS driver yet
 # CONFIG_XNU_VERIFIED_ROOT_PROBE=y   # stage 0: ownership model not wired yet
 # CONFIG_XNU_OWNER_ROOT_AUDIT=y   # stage 0: ownership model not wired yet
 # CONFIG_XNU_OWNER_ROOT_TRUST=y   # stage 0: ownership model not wired yet
