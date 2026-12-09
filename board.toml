@@ -29,7 +29,7 @@
 ["kernel"]
 "defconfig" = "caihong_defconfig"
 "archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "component:RamBlock", "component:Adreno740", "component:AppleKeyStoreState"]
-"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
+"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config", "device:configs/caihong_stage0.config"]
 "patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series"]
 
 
