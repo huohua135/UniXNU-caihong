@@ -164,6 +164,9 @@ ramdisk_max_bytes = 199229440
 
 ["package"]
 "unixnu" = "../UniXNU"
+# sheng's storage build script looks for its sources under kits/sheng; map that
+# name onto this repository's package/ directory.
+"sheng" = "package"
 
 ["package"."defconfig"]
 "macos-27.3-26C5035r" = "sheng_macos_defconfig"
