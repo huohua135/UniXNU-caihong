@@ -14,8 +14,8 @@ tree = Path(os.environ.get("UNIXNU_TREE", ".")).resolve()
 out = tree / "build" / "caihong-platform-power"
 out.mkdir(parents=True, exist_ok=True)
 src_candidates = [
+    tree / "scripts" / "CaihongPlatformSleep.c",
     tree / "package" / "CaihongPlatformSleep.c",
-    tree / "scripts" / ".." / "package" / "CaihongPlatformSleep.c",
 ]
 src = next((p for p in src_candidates if p.is_file()), None)
 if src is None:
