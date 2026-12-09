@@ -66,7 +66,7 @@ jobs:
 
       - name: show result
         if: always()
-        working-directory: UniXNU
+        working-directory: UniXNU-caihong
         run: |
           find out/caihong -maxdepth 3 -type f \( -name '*.macho' -o -name 'kernel*' -o -name 'mach.*' \) -exec ls -l {} \; || true
           find out/caihong -maxdepth 3 -type f | head -50 || true
@@ -77,6 +77,6 @@ jobs:
         with:
           name: kernel-caihong
           path: |
-            UniXNU/out/caihong/**
-            UniXNU/Build/**
+            UniXNU-caihong/out/caihong/**
+            UniXNU-caihong/Build/**
           if-no-files-found: warn
